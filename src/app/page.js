@@ -1,66 +1,410 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useRouter } from "next/navigation";
+
+import {
+  Box,
+  Typography,
+  Grid,
+} from "@mui/material";
+
+import { motion } from "framer-motion";
+
+import Navbar from "./components/Navbar";
+
+import PageContainer from
+"./components/layout/PageContainer";
+
+import GlowButton from
+"./components/ui/GlowButton";
+
+import GlassCard from
+"./components/ui/GlassCard";
+
+import AnimatedBackground from
+"./components/ui/AnimatedBackground";
 
 export default function Home() {
+
+  const router = useRouter();
+
+  const features = [
+    {
+      title: "AI Evaluation",
+      desc:
+        "Get realistic AI-powered interview feedback with scores and improvements.",
+    },
+
+    {
+      title: "Difficulty Levels",
+      desc:
+        "Practice Easy, Medium, and Hard interviews for multiple roles.",
+    },
+
+    {
+      title: "Interview Analytics",
+      desc:
+        "Track your interview history, scores, and overall performance growth.",
+    },
+
+    {
+      title: "Resume Anytime",
+      desc:
+        "Save progress and continue interviews whenever you want.",
+    },
+  ];
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Navbar />
+
+      <AnimatedBackground />
+
+      <PageContainer>
+
+        {/* HERO SECTION */}
+        <Box
+          sx={{
+            minHeight: "90vh",
+
+            display: "flex",
+
+            flexDirection: "column",
+
+            justifyContent: "center",
+
+            alignItems: "center",
+
+            textAlign: "center",
+          }}
+        >
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 40,
+            }}
+
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+
+            transition={{
+              duration: 0.7,
+            }}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <Typography
+              sx={{
+                color: "#00e5ff",
+
+                fontWeight: 700,
+
+                letterSpacing: 2,
+
+                textTransform:
+                  "uppercase",
+
+                fontSize: "0.9rem",
+
+                marginBottom: 2,
+              }}
+            >
+              AI Powered Interview Platform
+            </Typography>
+
+            <Typography
+              sx={{
+                fontSize: {
+                  xs: "2.8rem",
+                  md: "5rem",
+                },
+
+                fontWeight: 900,
+
+                lineHeight: 1.1,
+
+                background:
+                  "linear-gradient(179deg,#eef2f7,#7c4dff,#00e5ff)",
+
+                WebkitBackgroundClip:
+                  "text",
+
+                WebkitTextFillColor:
+                  "transparent",
+
+                maxWidth: "1000px",
+
+                margin: "0 auto",
+              }}
+            >
+              Ace Your Interviews
+              With AI
+            </Typography>
+
+            <Typography
+              sx={{
+                color: "#224372",
+
+                fontSize: "1.2rem",
+
+                maxWidth: "760px",
+
+                margin: "30px auto",
+
+                lineHeight: 1.8,
+              }}
+            >
+              Practice technical and
+              behavioral interviews with
+              AI-generated questions,
+              realistic evaluation,
+              intelligent feedback,
+              and futuristic analytics.
+            </Typography>
+
+            {/* BUTTONS */}
+            <Box
+              sx={{
+                display: "flex",
+
+                gap: 3,
+
+                justifyContent: "center",
+
+                flexWrap: "wrap",
+
+                marginTop: 4,
+              }}
+            >
+              <GlowButton
+                sx={{
+                  minWidth: "220px",
+
+                  height: "56px",
+
+                  fontSize: "1rem",
+                }}
+
+                onClick={() =>
+                  router.push("/signup")
+                }
+              >
+                Get Started
+              </GlowButton>
+
+              <GlowButton
+                variant="outlined"
+
+                sx={{
+                  minWidth: "220px",
+
+                  height: "56px",
+
+                  fontSize: "1rem",
+
+                  background:
+                    "transparent",
+
+                  border:
+                    "1px solid rgba(28, 225, 235, 0.2)",
+
+                  boxShadow: "none",
+                }}
+
+                onClick={() =>
+                  router.push("/login")
+                }
+              >
+                Login
+              </GlowButton>
+            </Box>
+          </motion.div>
+        </Box>
+
+        {/* FEATURES */}
+<Box
+  sx={{
+    paddingBottom: 10,
+  }}
+>
+  <Typography
+    sx={{
+      textAlign: "center",
+
+      fontSize: {
+        xs: "2rem",
+        md: "3rem",
+      },
+
+      fontWeight: 800,
+
+      background:
+        "linear-gradient(179deg,#eef2f7,#7c4dff,#00e5ff)",
+
+      WebkitBackgroundClip: "text",
+
+      WebkitTextFillColor: "transparent",
+
+      marginBottom: 6,
+    }}
+  >
+    Why Choose Our Platform?
+  </Typography>
+
+  <Grid
+    container
+    spacing={4}
+  >
+    {features.map(
+      (feature, index) => (
+
+    <Grid
+      key={index}
+
+      size={{
+        xs: 12,
+        md: 6,
+      }}
+    >
+          <motion.div
+            whileHover={{
+              y: -8,
+            }}
+
+            style={{
+              width: "100%",
+            }}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <GlassCard
+              sx={{
+                padding: 4,
+
+                width: "100%",
+
+                minHeight: "220px",
+
+                display: "flex",
+
+                flexDirection: "column",
+
+                justifyContent: "center",
+
+                transition: "0.3s",
+              }}
+            >
+              <Typography
+                variant="h5"
+
+                sx={{
+                  background:
+                    "linear-gradient(179deg,#eef2f7,#7c4dff,#00e5ff)",
+
+                  WebkitBackgroundClip:
+                    "text",
+
+                  WebkitTextFillColor:
+                    "transparent",
+
+                  fontWeight: 700,
+
+                  marginBottom: 2,
+                }}
+              >
+                {feature.title}
+              </Typography>
+
+              <Typography
+                sx={{
+                  color: "#cbd5e1",
+
+                  lineHeight: 1.8,
+
+                  fontSize: "1rem",
+                }}
+              >
+                {feature.desc}
+              </Typography>
+            </GlassCard>
+          </motion.div>
+        </Grid>
+      )
+    )}
+  </Grid>
+</Box>
+
+
+
+
+    
+
+
+
+        {/* CTA SECTION */}
+        <GlassCard
+          sx={{
+            padding: {
+              xs: 4,
+              md: 6,
+            },
+
+            textAlign: "center",
+
+            marginBottom: 8,
+          }}
+        >
+          <Typography
+            sx={{
+              fontSize: {
+                xs: "2rem",
+                md: "3rem",
+              },
+
+              fontWeight: 800,
+
+              color: "#00e5ff",
+
+              marginBottom: 3,
+            }}
+          >
+            Ready To Crack
+            Your Next Interview?
+          </Typography>
+
+          <Typography
+            sx={{
+              color: "#94a3b8",
+
+              maxWidth: "700px",
+
+              margin:
+                "0 auto 40px auto",
+
+              lineHeight: 1.8,
+            }}
+          >
+            Start practicing with AI,
+            improve your confidence,
+            and build interview skills
+            that actually matter.
+          </Typography>
+
+          <GlowButton
+            sx={{
+              minWidth: "240px",
+
+              height: "56px",
+
+              fontSize: "1rem",
+            }}
+
+            onClick={() =>
+              router.push("/signup")
+            }
+          >
+            Start Practicing Now
+          </GlowButton>
+        </GlassCard>
+      </PageContainer>
+    </>
   );
 }
