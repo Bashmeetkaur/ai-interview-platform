@@ -5,6 +5,16 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import {
+  IconButton,
+  InputAdornment,
+} from "@mui/material";
+
+import {
+  Visibility,
+  VisibilityOff,
+} from "@mui/icons-material";
+
+import {
   Typography,
   Box,
   Divider,
@@ -54,6 +64,9 @@ export default function Login() {
 
   const [password, setPassword] =
     useState("");
+
+  const [showPassword, setShowPassword] =
+  useState(false);
 
   const handleLogin = async () => {
 
@@ -299,19 +312,68 @@ export default function Login() {
 
                   <GlowInput
                     label="Password"
-
-                    type="password"
-
+                    type={showPassword ? "text" : "password"}
                     value={password}
-
                     onChange={(e) =>
-                      setPassword(
-                        e.target.value
-                      )
+                      setPassword(e.target.value)
                     }
+                   slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton
+                              onClick={() =>
+                                setShowPassword((prev) => !prev)
+                              }
+                              edge="end"
+                              aria-label={
+                                showPassword
+                                  ? "Hide password"
+                                  : "Show password"
+                              }
+                            >
+                              {showPassword ? (
+                                <VisibilityOff />
+                              ) : (
+                                <Visibility />
+                              )}
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
                   />
 
                 </Box>
+
+
+                {/* FORGOT PASSWORD LINK */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    marginTop: 1,
+                  }}
+                >
+                  <Typography
+                    onClick={() => router.push("/forgot-password")}
+                    sx={{
+                      color: isDark ? "#22d3ee" : "#0891b2",
+                      cursor: "pointer",
+                      fontWeight: 600,
+                      fontSize: "0.9rem",
+                      transition: "0.3s ease",
+
+                      "&:hover": {
+                        opacity: 0.8,
+                        textDecoration: "underline",
+                      },
+                    }}
+                  >
+                    Forgot Password?
+                  </Typography>
+                </Box>
+
 
                 {/* BUTTON */}
                 <GlowButton

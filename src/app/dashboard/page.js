@@ -106,12 +106,18 @@ export default function Dashboard() {
     const token =
       localStorage.getItem("token");
 
-    const data =
-      await startInterview(
-        role,
-        difficulty,
-        token
-      );
+  // ===============================
+  // CHANGED
+  // Sending interviewType = written
+  // ===============================
+
+  const data =
+    await startInterview(
+      role,
+      difficulty,
+      "written",
+      token
+    );
 
     if (data._id) {
 
@@ -154,6 +160,27 @@ export default function Dashboard() {
           ) / history.length
         ).toFixed(1)
       : 0;
+
+    const handleVoiceInterview = async () => {
+
+  const token = localStorage.getItem("token");
+
+  const data = await startInterview(
+    role,
+    difficulty,
+    "voice",
+    token
+  );
+
+  if (data._id) {
+
+    router.push(
+      `/voice-interview/${data._id}`
+    );
+
+  }
+
+};
 
   return (
     <>
@@ -207,136 +234,231 @@ export default function Dashboard() {
           </Typography>
         </Box>
 
+
         {/* START INTERVIEW */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
 
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
+<motion.div
+  initial={{
+    opacity: 0,
+    y: 30,
+  }}
+  animate={{
+    opacity: 1,
+    y: 0,
+  }}
+  transition={{
+    duration: 0.5,
+  }}
+>
 
-          transition={{
-            duration: 0.5,
+  <GlassCard
+    sx={{
+      padding: 4,
+      marginBottom: 5,
+    }}
+  >
+
+    <Typography
+      variant="h6"
+      sx={{
+        color:
+          theme.palette.text.primary,
+        marginBottom: 3,
+        fontWeight: 700,
+      }}
+    >
+      Start New Interview
+    </Typography>
+
+    {/* ROLE */}
+
+    <Autocomplete
+      options={roles}
+      value={role}
+      onChange={(
+        event,
+        newValue
+      ) =>
+        setRole(
+          newValue || ""
+        )
+      }
+      slotProps={{
+        paper: {
+          sx: {
+            background:
+              isDark
+                ? "#0f172a"
+                : "#ffffff",
+
+            color:
+              theme.palette.text.primary,
+
+            border:
+              isDark
+                ? "1px solid rgba(255,255,255,0.08)"
+                : "1px solid rgba(15,23,42,0.08)",
+
+            mt: 1,
+            borderRadius: 3,
+          },
+        },
+      }}
+      renderInput={(params) => (
+        <GlowInput
+          {...params}
+          label="Select Role"
+        />
+      )}
+    />
+
+    {/* DIFFICULTY */}
+
+    <GlowInput
+      select
+      fullWidth
+      label="Select Difficulty"
+      value={difficulty}
+      onChange={(e) =>
+        setDifficulty(
+          e.target.value
+        )
+      }
+      sx={{
+        marginTop: 3,
+      }}
+    >
+      <MenuItem value="easy">
+        Easy
+      </MenuItem>
+
+      <MenuItem value="medium">
+        Medium
+      </MenuItem>
+
+      <MenuItem value="hard">
+        Hard
+      </MenuItem>
+
+    </GlowInput>
+
+    {/* INTERVIEW MODES */}
+
+    <Grid
+      container
+      spacing={3}
+      sx={{
+        marginTop: 2,
+      }}
+    >
+
+      {/* WRITTEN */}
+
+      <Grid
+        size={{
+          xs: 12,
+          md: 6,
+        }}
+      >
+
+        <GlassCard
+          sx={{
+            padding: 3,
+            height: "100%",
           }}
         >
-          <GlassCard
-            sx={{
-              padding: 4,
 
-              marginBottom: 5,
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 700,
+              marginBottom: 1,
             }}
           >
-            <Typography
-              variant="h6"
-              sx={{
-                color:
-                  theme.palette.text.primary,
+            Written Interview
+          </Typography>
 
-                marginBottom: 3,
+          <Typography
+            sx={{
+              color:
+                theme.palette.text.secondary,
+              marginBottom: 3,
+            }}
+          >
+            Answer AI generated interview
+            questions using text and receive
+            detailed AI evaluation,
+            scores and improvements.
+          </Typography>
 
-                fontWeight: 700,
-              }}
-            >
-              Start New Interview
-            </Typography>
+          <GlowButton
+            fullWidth
+            onClick={handleStart}
+          >
+            Start Written Interview
+          </GlowButton>
 
-            {/* ROLE SELECT */}
-            <Autocomplete
-              options={roles}
+        </GlassCard>
 
-              value={role}
+      </Grid>
 
-              onChange={(
-                event,
-                newValue
-              ) =>
-                setRole(
-                  newValue || ""
-                )
-              }
+      {/* VOICE */}
 
-              slotProps={{
-                paper: {
-                  sx: {
-                    background:
-                      isDark
-                        ? "#0f172a"
-                        : "#ffffff",
+      <Grid
+        size={{
+          xs: 12,
+          md: 6,
+        }}
+      >
 
-                    color:
-                      theme.palette.text.primary,
+        <GlassCard
+          sx={{
+            padding: 3,
+            height: "100%",
+          }}
+        >
 
-                    border:
-                      isDark
-                        ? "1px solid rgba(255,255,255,0.08)"
-                        : "1px solid rgba(15,23,42,0.08)",
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 700,
+              marginBottom: 1,
+            }}
+          >
+            Voice Interview 🎤
+          </Typography>
 
-                    mt: 1,
+          <Typography
+            sx={{
+              color:
+                theme.palette.text.secondary,
+              marginBottom: 3,
+            }}
+          >
+            Experience a real AI interview
+            with spoken questions,
+            voice answers,
+            live transcription,
+            and detailed AI feedback.
+          </Typography>
 
-                    borderRadius: 3,
-                  },
-                },
-              }}
+          <GlowButton
+            fullWidth
+            onClick={handleVoiceInterview}
+          >
+            Start Voice Interview
+          </GlowButton>
 
-              renderInput={(
-                params
-              ) => (
-                <GlowInput
-                  {...params}
-                  label="Select Role"
-                />
-              )}
-            />
+        </GlassCard>
 
-            {/* DIFFICULTY */}
-            <GlowInput
-              select
-              fullWidth
-              label="Select Difficulty"
-              value={difficulty}
-              onChange={(e) =>
-                setDifficulty(
-                  e.target.value
-                )
-              }
-              sx={{
-                marginTop: 3,
-              }}
-            >
-              <MenuItem value="easy">
-                Easy
-              </MenuItem>
+      </Grid>
 
-              <MenuItem value="medium">
-                Medium
-              </MenuItem>
+    </Grid>
 
-              <MenuItem value="hard">
-                Hard
-              </MenuItem>
-            </GlowInput>
+  </GlassCard>
 
-            <GlowButton
-              fullWidth
+</motion.div>
 
-              sx={{
-                marginTop: 4,
-
-                height: "52px",
-
-                fontSize: "1rem",
-              }}
-
-              onClick={handleStart}
-            >
-              Start Interview
-            </GlowButton>
-          </GlassCard>
-        </motion.div>
 
         {/* PREMIUM ANALYTICS */}
 
@@ -459,24 +581,36 @@ export default function Dashboard() {
                     duration: 0.25,
                   }}
 
-                  onClick={() => {
+            // ===============================
+            // CHANGED
+            // Open correct interview type
+            // ===============================
 
-                    if (
-                      item.status ===
-                      "completed"
-                    ) {
+            onClick={() => {
 
-                      router.push(
-                        `/results/${item._id}`
-                      );
+              if (item.status === "completed") {
 
-                    } else {
+                router.push(`/results/${item._id}`);
 
-                      router.push(
-                        `/interview/${item._id}`
-                      );
-                    }
-                  }}
+                return;
+
+              }
+
+              if (item.interviewType === "voice") {
+
+                router.push(
+                  `/voice-interview/${item._id}`
+                );
+
+              } else {
+
+                router.push(
+                  `/interview/${item._id}`
+                );
+
+              }
+
+            }}
 
                   style={{
                     height: "100%",

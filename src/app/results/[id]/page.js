@@ -127,25 +127,62 @@ export default function ResultsPage() {
     );
   }
 
+  const feedback = Array.isArray(interview.feedback)
+  ? interview.feedback
+  : [];
+
+  const questions = Array.isArray(interview.questions)
+  ? interview.questions
+  : [];
+  
+  const answers = Array.isArray(interview.answers)
+  ? interview.answers
+  : [];
+  
+  const voiceAnswers = Array.isArray(interview.voiceAnswers)
+  ? interview.voiceAnswers
+  : [];
+
+  // const totalScore =
+  //   interview.feedback.reduce(
+  //     (acc, item) =>
+  //       acc + item.score,
+  //     0
+  //   );
+
+  // const averageScore =
+  //   (
+  //     totalScore /
+  //     interview.feedback.length
+  //   ).toFixed(1);
+
+  // const highestScore =
+  //   Math.max(
+  //     ...interview.feedback.map(
+  //       (item) => item.score
+  //     )
+  //   );
+
   const totalScore =
-    interview.feedback.reduce(
-      (acc, item) =>
-        acc + item.score,
-      0
-    );
+  feedback.reduce(
+    (acc, item) =>
+      acc + item.score,
+    0
+  );
 
-  const averageScore =
-    (
-      totalScore /
-      interview.feedback.length
-    ).toFixed(1);
+const averageScore =
+  feedback.length > 0
+    ? (totalScore / feedback.length).toFixed(1)
+    : "0.0";
 
-  const highestScore =
-    Math.max(
-      ...interview.feedback.map(
-        (item) => item.score
+const highestScore =
+  feedback.length > 0
+    ? Math.max(
+        ...feedback.map(
+          (item) => item.score
+        )
       )
-    );
+    : 0;
 
   const performanceLabel =
     averageScore >= 8
@@ -271,7 +308,7 @@ export default function ResultsPage() {
             <StatCard
               title="Questions"
               value={
-                interview.questions.length
+                questions.length
               }
             />
           </Grid>
@@ -361,7 +398,7 @@ export default function ResultsPage() {
         </GlassCard>
 
         {/* FEEDBACK */}
-        {interview.feedback.map(
+        {feedback.map(
           (item, index) => {
 
             const scoreColor =
@@ -586,19 +623,62 @@ export default function ResultsPage() {
                       }}
                     >
 
-                      <Typography
-                        sx={{
-                          color:
-                            theme.palette.text.secondary,
+                    <Typography
+                      sx={{
+                        color:
+                          theme.palette.text.secondary,
 
-                          lineHeight: 1.9,
+                        lineHeight: 1.9,
+                      }}
+                    >
+                    {interview.interviewType === "voice"
+                      ? voiceAnswers[index]?.transcript ||
+                        "No transcript available"
+                      : answers[index]?.answer ||
+                        "No answer available"}
+                    </Typography>
+
+                    {interview.interviewType === "voice" &&
+                    voiceAnswers[index]?.audioUrl && (
+
+                      <Box
+                        sx={{
+                          marginTop: 3,
+                          padding: 2.5,
+                          borderRadius: "16px",
+                          background: isDark
+                            ? "rgba(0,229,255,0.05)"
+                            : "rgba(0,229,255,0.04)",
+                          border: isDark
+                            ? "1px solid rgba(0,229,255,0.15)"
+                            : "1px solid rgba(0,229,255,0.18)",
                         }}
                       >
-                        {
-                          interview.answers[index]
-                            ?.answer
-                        }
-                      </Typography>
+
+                        <Typography
+                          sx={{
+                            color: "#00e5ff",
+                            fontWeight: 700,
+                            marginBottom: 1.5,
+                          }}
+                        >
+                          🎧 Voice Recording
+                        </Typography>
+
+                        <audio
+                          controls
+                          preload="metadata"
+                          src={voiceAnswers[index].audioUrl}
+                          style={{
+                            width: "100%",
+                            display: "block",
+                          }}
+                        >
+                          Your browser does not support audio playback.
+                        </audio>
+
+                      </Box>
+                  )}
 
                     </Box>
 

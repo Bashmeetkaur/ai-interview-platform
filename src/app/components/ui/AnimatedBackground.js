@@ -6,10 +6,25 @@ import {
   useThemeContext,
 } from "../../context/ThemeContext";
 
+import {
+  useEffect,
+  useState,
+} from "react";
+
 export default function AnimatedBackground() {
 
   const { mode } =
     useThemeContext();
+
+  const [mounted, setMounted] =
+    useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // PREVENT HYDRATION MISMATCH
+  if (!mounted) return null;
 
   return (
     <>
@@ -71,7 +86,7 @@ export default function AnimatedBackground() {
         }}
       />
 
-      {/* GRID OVERLAY */}
+      {/* GRID */}
       <Box
         sx={{
           position: "fixed",
@@ -114,60 +129,6 @@ export default function AnimatedBackground() {
 
           backgroundSize:
             "42px 42px",
-        }}
-      />
-
-      {/* PURPLE GLOW */}
-      <Box
-        sx={{
-          position: "fixed",
-
-          width: 380,
-          height: 380,
-
-          borderRadius: "50%",
-
-          background:
-            mode === "dark"
-              ? "rgba(124,77,255,0.22)"
-              : "rgba(124,77,255,0.10)",
-
-          filter: "blur(150px)",
-
-          top: -120,
-          left: -120,
-
-          zIndex: -3,
-
-          transition:
-            "all 0.4s ease",
-        }}
-      />
-
-      {/* CYAN GLOW */}
-      <Box
-        sx={{
-          position: "fixed",
-
-          width: 380,
-          height: 380,
-
-          borderRadius: "50%",
-
-          background:
-            mode === "dark"
-              ? "rgba(0,229,255,0.16)"
-              : "rgba(0,229,255,0.08)",
-
-          filter: "blur(150px)",
-
-          bottom: -120,
-          right: -120,
-
-          zIndex: -3,
-
-          transition:
-            "all 0.4s ease",
         }}
       />
 
